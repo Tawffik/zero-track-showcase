@@ -1,0 +1,3 @@
+# Authorized hosts only — replace with program scope you are allowed to test
+# example.com
+# *.example.com

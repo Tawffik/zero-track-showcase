@@ -1,0 +1,24 @@
+name: Showcase CI (tests only)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Self-check classifier
+        run: python3 scripts/classify_info_disclosure_body.py
+      - name: Matcher benchmark
+        run: python3 scripts/benchmark_exposure_matchers.py
+      - name: Unit tests
+        run: python3 -m pytest tests/ -q
