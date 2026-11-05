@@ -1,0 +1,44 @@
+{
+  "schema": "zero_track.triage_summary.v1",
+  "feed": {
+    "schema": "zero_track.exposure_feed.v1",
+    "input_urls": 8,
+    "sensitive_count": 10,
+    "seeded_from_live": true,
+    "never_confirmed": true
+  },
+  "classified": 5,
+  "content_supported": 3,
+  "spa_rejected": 1,
+  "open_first": [
+    {
+      "path": "/.git/config",
+      "disposition": "CONTENT_SUPPORTED",
+      "is_content_supported": true,
+      "reasons": [
+        "body_len=53",
+        "git_config_structure_nuclei_style"
+      ]
+    },
+    {
+      "path": "/actuator/env",
+      "disposition": "CONTENT_SUPPORTED",
+      "is_content_supported": true,
+      "reasons": [
+        "body_len=50",
+        "actuator_env_structure"
+      ]
+    },
+    {
+      "path": "/static/app.js.map",
+      "disposition": "CONTENT_SUPPORTED",
+      "is_content_supported": true,
+      "reasons": [
+        "body_len=52",
+        "source_map_json_structure"
+      ]
+    }
+  ],
+  "never_confirmed": true,
+  "operator_note": "CONTENT_SUPPORTED is a lead for human review \u2014 not a confirmed vulnerability."
+}

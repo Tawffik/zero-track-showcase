@@ -1,0 +1,10 @@
+https://app.example-authorized.test/.env
+https://api.example-authorized.test/actuator/env
+https://app.example-authorized.test/backup.sql
+https://app.example-authorized.test/static/app.js.map
+https://app.example-authorized.test/.git/config
+https://app.example-authorized.test/actuator/env
+https://app.example-authorized.test/swagger-ui.html
+https://api.example-authorized.test/.env
+https://api.example-authorized.test/.git/config
+https://api.example-authorized.test/swagger-ui.html

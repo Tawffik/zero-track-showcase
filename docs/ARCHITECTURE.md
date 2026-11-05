@@ -1,38 +1,37 @@
-# Architecture overview
+# Architecture
 
-## Goals
+## Dataflow
 
-- Reliable **authorized** recon automation on CI
-- High-signal **information-disclosure / misconfiguration candidates**
-- Operator-readable triage (what to open first)
-- Minimal false confidence (no auto-confirmed vulns from path/status alone)
+```text
+hostname_targets + urls/*.txt + js/files.txt
+        │
+        ▼
+ exposure_feed  →  urls/sensitive_files.txt + meta/exposure_feed.json
+        │
+        ▼
+ (your probes)  →  status + body samples
+        │
+        ▼
+ classify_body  →  disposition per path
+        │
+        ▼
+ triage_summary →  OPEN_FIRST.md  (human)
+```
 
-## Stages (conceptual)
+## Why a feed layer?
 
-| Stage | Output | Notes |
-|-------|--------|--------|
-| Scope gate | allowlist | Blocks out-of-scope active requests |
-| Discovery | host list | Subdomains; ASN optional |
-| Live probe | live hosts | Fingerprints, not vulns |
-| URL / JS | url sets | Archives + crawlers when available |
-| Exposure feed | sensitive candidates | Paths/extensions of interest |
-| Bounded probes | status + body sample | Budget-capped |
-| Classification | disposition | CONTENT_SUPPORTED / SPA / … |
-| Triage | desks / gates | Human prioritization |
+Without it, each scanner re-implements “what is interesting?” and operators never get a single list. The feed is intentionally boring and file-based so any language/tool can consume it.
 
-## Classification dispositions (demo)
+## Why dispositions?
 
-| Disposition | Meaning |
-|-------------|---------|
-| `CONTENT_SUPPORTED` | Body matches expected structure (e.g. git config markers) — still a **lead**, not confirmed |
-| `SPA_CATCHALL` | Generic HTML app shell — not an exposure |
-| `PLACEHOLDER_ONLY` | Env-like keys with placeholder values |
-| `PATH_LEAD` | Path interesting but body unavailable |
-| `INCONCLUSIVE` | Needs human review |
+Bug bounty noise is dominated by:
 
-## What stays private
+- SPA catch-all routers
+- WAF challenge pages
+- Placeholder configs in public examples
 
-- Full multi-hundred-step workflow
-- Operational tokens, runners, Discord, target lists
-- Internal audit ledgers and run artifacts
-- Aggressive active engines and custom packs used in production runs
+Classification encodes that judgment in code so CI can regression-test it.
+
+## Scope module
+
+`scope.py` provides helpers used conceptually before active requests. Extend allow/deny to match your program policy; default posture should be fail-closed.

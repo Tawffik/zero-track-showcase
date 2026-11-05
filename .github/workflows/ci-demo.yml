@@ -1,4 +1,4 @@
-name: Showcase CI (tests only)
+name: Showcase CI
 
 on:
   push:
@@ -14,11 +14,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install pytest
-        run: pip install pytest
-      - name: Self-check classifier
-        run: python3 scripts/classify_info_disclosure_body.py
-      - name: Matcher benchmark
-        run: python3 scripts/benchmark_exposure_matchers.py
-      - name: Unit tests
-        run: python3 -m pytest tests/ -q
+      - name: Install package
+        run: pip install -e ".[dev]" 2>/dev/null || pip install -e . && pip install pytest
+      - name: Demo pipeline offline
+        run: python -m zero_track.pipeline_demo --results-dir examples/sample_results
+      - name: Benchmark matchers
+        run: python scripts/benchmark_exposure_matchers.py
+      - name: Pytest
+        run: pytest -q
+      - name: Upload demo triage
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-triage
+          path: |
+            examples/sample_results/meta/
+            examples/sample_results/triage/

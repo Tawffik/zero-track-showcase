@@ -1,0 +1,7 @@
+https://app.example-authorized.test/
+https://app.example-authorized.test/login
+https://api.example-authorized.test/v1/users
+https://app.example-authorized.test/.env
+https://app.example-authorized.test/static/app.js
+https://api.example-authorized.test/actuator/env
+https://app.example-authorized.test/backup.sql

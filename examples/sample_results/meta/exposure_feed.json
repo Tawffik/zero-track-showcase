@@ -1,0 +1,7 @@
+{
+  "schema": "zero_track.exposure_feed.v1",
+  "input_urls": 8,
+  "sensitive_count": 10,
+  "seeded_from_live": true,
+  "never_confirmed": true
+}

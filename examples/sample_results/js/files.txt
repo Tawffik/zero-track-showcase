@@ -1,0 +1,2 @@
+https://app.example-authorized.test/static/app.js
+https://app.example-authorized.test/static/app.js.map

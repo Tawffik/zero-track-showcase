@@ -1,0 +1,5 @@
+{"path": "/.git/config", "body": "[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n"}
+{"path": "/.env", "body": "<!DOCTYPE html><html><div id=\"root\"></div></html>", "content_type": "text/html"}
+{"path": "/.env", "body": "API_KEY=YOUR_API_KEY_HERE\n"}
+{"path": "/actuator/env", "body": "{\"propertySources\":[{\"name\":\"systemEnvironment\"}]}", "content_type": "application/json"}
+{"path": "/static/app.js.map", "body": "{\"version\":3,\"sources\":[\"app.ts\"],\"mappings\":\"AAAA\"}"}
