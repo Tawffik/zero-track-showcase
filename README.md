@@ -13,7 +13,7 @@ Built so another engineer can **clone, run, understand the design decisions, and
 Most “bug bounty automation” repos on GitHub are either:
 
 1. A giant shell script of tools with no evidence model, or  
-2. A thin README generated for a CV with nothing runnable.
+2. A thin README with nothing runnable behind it.
 
 This showcase focuses on the hard parts that actually matter in practice:
 
@@ -120,4 +120,4 @@ MIT. Use responsibly.
 
 ## Author
 
-[Tawffik](https://github.com/Tawffik) — portfolio / engineering showcase.
+**Tawfik Soliman** ([Tawffik](https://github.com/Tawffik)), cybersecurity student. Part of the [Web & API Pentest Portfolio](https://github.com/Tawffik/web-api-pentest-portfolio) and the [Zero Track Blog](https://tawffik.github.io/blog/).
